@@ -2,8 +2,8 @@
 
 **Optimal High-Frequency Trading Platform - Rig (Rust Inference Gateway / ARC)**
 
-[![Crates.io](https://img.shields.io/crates/v/hft-core.svg)](https://crates.io/crates/hft-optimus)
-[![Docs.rs](https://docs.rs/hft-core/badge.svg)](https://docs.rs/hft-optimus)
+    [![Crates.io](https://img.shields.io/crates/v/hft-core.svg)](https://crates.io/crates/hft-core)
+[![Docs.rs](https://docs.rs/hft-core/badge.svg)](https://docs.rs/hft-core)
 [![Rust](https://img.shields.io/badge/rust-1.97.1%2B-orange.svg)](https://www.rust-lang.org/)
 [![Edition](https://img.shields.io/badge/edition-2024-blue.svg)](https://doc.rust-lang.org/edition-guide/rust-2024/)
 [![rig-core](https://img.shields.io/badge/rig--core-%5E0.36-purple.svg)](https://rig.rs)
