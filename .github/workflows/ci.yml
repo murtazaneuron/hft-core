@@ -122,6 +122,12 @@ jobs: # Jobs (required)
     ci:
         name: CI - ${{ matrix.rust }}
         runs-on: ubuntu-latest
+        # .zed/tasks.json "CI · full local simulation" chains every gate with
+        # `&&` under `set -e`, so fmt must pass before clippy/build/test/
+        # coverage/doc ever run. Mirror that ordering here: without `needs`,
+        # GitHub Actions runs `fmt` and `ci` in parallel and this (expensive,
+        # matrix'd) job would still execute even if formatting is broken.
+        needs: fmt
         strategy:
             matrix:
                 rust: [stable, "1.97.1"] # stable + MSRV
@@ -161,7 +167,8 @@ jobs: # Jobs (required)
               run: cargo build --release
 
             - name: Tests (offline stub mode)
-              run: SKIP_LLM=1 cargo test --workspace
+              # Matches .zed/tasks.json "test · all [SKIP_LLM=1]" verbatim.
+              run: SKIP_LLM=1 cargo test
 
             - name: Install cargo-llvm-cov
               if: matrix.rust == 'stable'
