@@ -28,3 +28,5 @@ Thumbs.db
 # ── Mutation testing ──────────────────────────────────────────────
 /mutants.out
 /mutants.out.old
+
+/coverage-html/html/
